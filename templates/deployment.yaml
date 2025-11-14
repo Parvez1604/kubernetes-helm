@@ -34,13 +34,10 @@ spec:
       {{- end }}
       containers:
         - name: nodeapp
-          image: shaikdocker/nodeapp:latest
+          image: parvez1604/nodeapp:latest
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           ports:
            - containerPort: 3000
-      volumes:
-        {{- toYaml . | nindent 8 }}
-      {{- end }}
       {{- with .Values.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}
